@@ -15,7 +15,7 @@
 
 # Base images are pinned by tag *and* digest (Dependabot updates both; the digest makes builds reproducible).
 # uv is pinned to the version that produced uv.lock. Bump both together.
-FROM ghcr.io/astral-sh/uv:0.12.1@sha256:cf4eedcaa81655197f625739489effcbe71b61ceb1506f332c3facae5deceded AS uv
+FROM ghcr.io/astral-sh/uv:0.13.13@sha256:b22461f453ec935bce4a4c3f81f6a0b108868936a28d19ba268187a561bb27af AS uv
 
 # ---------------------------------------------------------------------------------------------
 # Builder: resolve and install the locked, non-dev dependency set into /app/.venv
