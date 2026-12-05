@@ -56,7 +56,7 @@ x-backend: &backend
 services:
   # System of record: business data, job queue, LangGraph checkpoints, audit log.
   postgres:
-    image: postgres:18-alpine@sha256:898c60cb390d1085bc97bdd6a1ae968757421df394b071848b52b1c09c89d6a5
+    image: postgres:18-alpine@sha256:0115267ab5a509022df9319c77be365cef335adb71556c75f60f5360ee247e71
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-nuvexa}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-nuvexa}
@@ -84,7 +84,7 @@ services:
   # One-shot: creates/updates the runtime role (LOGIN only, no privileges yet) on every start, so database
   # volumes created before the role existed, or a changed NUVEXA_DB_RUNTIME_PASSWORD, converge too.
   db-roles:
-    image: postgres:18-alpine@sha256:898c60cb390d1085bc97bdd6a1ae968757421df394b071848b52b1c09c89d6a5
+    image: postgres:18-alpine@sha256:0115267ab5a509022df9319c77be365cef335adb71556c75f60f5360ee247e71
     command: ["sh", "/docker-entrypoint-initdb.d/20-create-runtime-role.sh"]
     environment:
       PGHOST: postgres
